@@ -19,8 +19,5 @@ services:
       - key: LOG_CHANNEL_ID
         sync: false
       - key: MINIAPP_URL
-        fromService:
-          name: vault-app
-          type: web
-          property: hosturl
+        sync: false
     healthCheckPath: /
