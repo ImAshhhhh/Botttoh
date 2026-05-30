@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: vault-app
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.8" # Using 3.11 to avoid the Python 3.12+ event loop bugs natively
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: CHANNEL_ID
+        sync: false
+      - key: LOG_CHANNEL_ID
+        sync: false
+      - key: MINIAPP_URL
+        fromService:
+          name: vault-app
+          type: web
+          property: hosturl
+    healthCheckPath: /
